@@ -64,10 +64,14 @@ rules below only, and leave **Bad practice** out.
   `scope="…"` on the loop or partial to keep outer values out. An
   `{{ if }}` around wrapper markup that would render empty (an empty `<ul>`)
   is a **suggestion** at most, and only if siblings guard such markup.
-- **Blade escapes `{{ }}`.** `{!! !!}` is for fields that store HTML: Bard
-  (rendered as `{!! $field !!}`), or Markdown rendered with
-  `Statamic::modify(...)->markdown()`. `{!! !!}` on a `text` or `textarea`
-  field outputs editor input as raw HTML.
+- **Blade escapes `{{ }}`.** `{!! !!}` is for values that are HTML. Bard
+  without sets is HTML (`{!! $field !!}`, with or without `save_html`). A
+  `markdown` field is HTML too: augmentation converts it, so
+  `{!! $block['body'] !!}` is correct and needs no `->markdown()` or
+  `| markdown`; do not report it, even when you cannot see the dispatcher.
+  A `textarea` is plain text: `{!! !!}` on it (or on `text`) outputs editor
+  input as raw HTML, unless the template converts it first
+  (`Statamic::modify($field)->markdown()`).
 - **Blade does not cope with missing values**: `@foreach ($block['items'] as …)`
   throws when `items` is missing or null (old entries, imports, a field added
   later). Guard with `?? []` or an `@if`. A `min_rows` in the blueprint only

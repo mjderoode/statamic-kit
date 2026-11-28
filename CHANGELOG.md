@@ -2,6 +2,36 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.7.0 — 2026-11-28
+
+- New skill `extend`: writes custom tags, modifiers, query scopes and
+  Control Panel filters, computed values and listeners on Statamic events in
+  an existing site, following the site's own PHP conventions and test style
+  (Pest or PHPUnit, only when the site has a suite). Uses `php please
+  make:*` when PHP and `vendor/` are available, relies on Statamic's
+  auto-registration and Laravel's listener discovery, and shows the usage in
+  the site's Antlers or Blade templates. Same plan-and-approve flow. It runs
+  generators, `php -l` and the new test, so the README's "What it runs and
+  what it accesses" section now lists it.
+- New skill `caching`: sets up and fixes caching on an existing site —
+  static caching (half or full measure, the rewrite block for Nginx, Apache
+  or IIS, exclusions, query strings, invalidation rules), `nocache` regions
+  in Antlers and Blade with the full-measure caveats, the `cache` tag, and
+  the Stache watcher. For "my change does not show up" it names the cause
+  (static cache, Stache, Glide, view or config cache) before changing
+  anything. Edits only cache config and `.env`, and wraps existing template
+  regions in `nocache` when the approved plan says so. It can run cache
+  commands (`static:clear`, `stache:refresh`, …) after approval, so the
+  README's "What it runs and what it accesses" section now lists them.
+- `template-reviewer`: no longer suggests a Markdown modifier on a
+  `markdown` field output with `{!! !!}` in Blade; Markdown fields and Bard
+  without sets are already HTML. Only a `textarea` needs converting.
+- `blueprints`: Blade set partials output Bard with `{!! !!}` whether or not
+  `save_html` is on (the old wording said only with `save_html`).
+- `templates`: loop and tag variables (`first`, `count`, `no_results`, Blade
+  `$loop`) count as valid template variables, next to blueprint fields and
+  system variables.
+
 ## 0.6.0 — 2026-11-18
 
 - New skill `setup`: creates a new Statamic 6 site with Antlers, Tailwind 4 +

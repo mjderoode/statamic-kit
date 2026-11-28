@@ -456,8 +456,9 @@ Read fields from the prop the dispatcher passes (here `$block`).
 ```
 
 Escape with `{{ }}` (as above, where `answer` is a `textarea`). Use `{!! !!}` only
-for fields that store HTML — Bard with `save_html: true`, or Markdown the project
-renders to HTML — and only if sibling components do the same.
+for values that are HTML — Bard without sets (with or without `save_html`) or a
+`markdown` field (augmentation converts it) — the way sibling components render
+that fieldtype.
 
 #### Field handles
 

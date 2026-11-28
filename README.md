@@ -92,11 +92,29 @@ plan, and writes only after you approve.
 - **SEO meta, XML sitemap, language switcher** — or left to your SEO addon.
 - **Responsive images** — one reusable image partial.
 
+**Caching**
+
+- **Static caching** — half or full measure, with the rewrite rules for your
+  server, exclusions, query strings and invalidation rules per collection.
+- **What breaks under caching** — forms, logged-in content and search kept
+  dynamic with `nocache`, with the full-measure caveats explained.
+- **"My change doesn't show up"** — the cause named first (static cache,
+  Stache watcher, Glide, view or config cache), then the commands to run.
+
 **Users and permissions**
 
 - **Roles and groups** — Statamic's exact permission strings, no guessing.
 - **Edition-aware** — stops and explains when roles, groups or a second form
   need Statamic Pro.
+
+**PHP extensions**
+
+- **Custom tags and modifiers** — with usage in your Antlers or Blade templates.
+- **Query scopes and CP filters** — for the `collection` tag and entry listings.
+- **Computed values and event listeners** — reading time, "when an entry is
+  saved", without save loops.
+- **Your conventions** — strict types, `final`, folders and namespaces copied
+  from your existing classes; a Pest or PHPUnit test when the site has a suite.
 
 **Quality checks, built in**
 
@@ -124,6 +142,8 @@ Works from your project files alone: no Composer package, no setup. (The
 | `/statamic-kit:forms` | Creates and edits forms: config (storage, honeypot, email), blueprint with validation, and the Antlers or Blade front-end template, following the project's existing forms. Also covers file uploads, email templates, submitting without a page reload (AJAX or Precognition) and captchas through the Captcha addon. Stops before a second form on Statamic Core. Same plan-and-approve flow. |
 | `/statamic-kit:users` | Creates and edits user roles and groups with Statamic's exact permission strings and their parent chain (e.g. `access cp` → `view` → `edit`), asking when a request names a collection or role that does not exist. Stops on Statamic Core, where roles and groups need Pro. Same plan-and-approve flow. |
 | `/statamic-kit:templates` | Builds page templates — collection overview pages with pagination, detail pages, taxonomy term pages, navigation with dropdowns, breadcrumbs, a responsive image partial, a search page, a 404 page, SEO meta tags, an XML sitemap and a language switcher — on the site's own layout, partials and components, and wires them to existing collections (`template:`, `mount:`, the listing page entry). Stops when a page needs a field or collection that does not exist and offers `blueprints` instead. Leaves meta and sitemaps to an installed SEO addon. Same plan-and-approve flow. |
+| `/statamic-kit:extend` | Writes PHP extensions in an existing site: custom tags, modifiers, query scopes and Control Panel filters, computed values and listeners on Statamic events. Copies the site's PHP conventions (strict types, `final`, types, folders) and test style, uses `php please make:*` when PHP and `vendor/` are available, relies on Statamic's auto-registration of `app/Tags`, `app/Modifiers` and `app/Scopes` and on Laravel's listener discovery, and shows the usage in the site's Antlers or Blade templates. Adds a test only when the site has a suite. Stops when the code needs a field that does not exist and offers `blueprints`. Not for fieldtypes, actions, widgets, dictionaries, routes or installing addons (yet). Same plan-and-approve flow. |
+| `/statamic-kit:caching` | Sets up and fixes caching on an existing site: static caching (half or full measure, the Nginx/Apache/IIS rewrite block, exclusions, query strings, invalidation rules), `nocache` regions in Antlers or Blade, the `cache` tag, the Stache watcher, and the deploy commands for each. Explains why a change does not show up before changing anything. Only edits cache config and `.env`, and wraps existing template regions in `nocache`; never writes server config. Same plan-and-approve flow. |
 | `/statamic-kit:template-review` | Reviews an Antlers or Blade block, form or page template on request by handing it to the `template-reviewer` agent, and relays the report. Changes nothing. |
 
 ### Agents
@@ -156,7 +176,8 @@ detected and not edited.
 - **No network access of its own, except `setup`.** The mods, the other
   skills and the agent send, upload and fetch nothing, and call no external
   service or API. The `setup` skill runs Composer and npm, which download
-  packages (see below).
+  packages (see below). `caching` can run `php please static:warm`, which
+  requests only the site's own pages (see below).
 - **No data stored.** The plugin keeps no logs, caches or files of its own,
   and collects no personal data.
 - **Project files only.** The skills read the Statamic project you have open
@@ -189,6 +210,22 @@ detected and not edited.
   removes the vhost and the pool, but not everything: the certificates and a
   line in MageBox's PHP ini file stay behind. It never writes into an
   existing project directory.
+- **`extend` runs PHP in the project, only after you approve its plan.**
+  When `php` and the project's `vendor/` exist it runs Statamic's or
+  Laravel's generators (`php please make:tag`, `make:modifier`,
+  `make:scope`, `make:filter`, `php artisan make:listener`), which write a
+  class into `app/`; `php -l` on the PHP files it wrote; and the site's own
+  test runner (`vendor/bin/pest` or `vendor/bin/phpunit`) on the one new
+  test. The generators and the test run boot the project, so the project's
+  own code and test setup run.
+- **`caching` runs cache commands only after you approve its plan.** It
+  may run `php -l` on a config file it changed, and the cache commands in
+  the approved plan, in the project folder and only when `php` and `vendor/`
+  exist: `php please static:clear`, `static:warm`, `stache:clear`,
+  `stache:warm`, `stache:refresh`, `glide:clear`, and `php artisan
+  view:clear`, `config:clear` or `cache:clear`. `static:warm` makes HTTP
+  requests to the site's own `APP_URL`. It does not run them on a production
+  server; it lists them for you instead. It never writes web-server config.
 - **Mods read, never write.** The mods read project files after Claude
   writes or edits one, and only return text to Claude.
 - **One local process.** `yaml-check` runs

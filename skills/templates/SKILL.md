@@ -55,7 +55,8 @@ Ask, and change no files (by any tool) until answered, when:
   navigation or a field (e.g. an author, an excerpt, a SEO title). Say what is
   missing and offer to add it first with the `blueprints` skill. Never add a
   field to a blueprint from this skill, and never output a variable that is not
-  a blueprint field or a Statamic system variable. This holds even when the
+  a blueprint field, a Statamic system variable or one the tag or loop provides
+  (`first`, `count`, `no_results`, Blade `$loop`). This holds even when the
   request pre-approves the plan: the user approved a template, not new
   structure.
 - **Several collections, navigations or layouts** could be meant. Name them
@@ -116,8 +117,8 @@ breaks live URLs, so the user sees the change first.
   `python3` with `yaml`).
 - Each new template is where the collection, entry or taxonomy setting
   resolves (**Page wiring**); a `mount:` id matches the listing entry's `id`.
-- Every variable in the new templates is a field of the blueprint or a
-  Statamic system variable.
+- Every variable in the new templates is a field of the blueprint, a
+  Statamic system variable or a tag/loop variable.
 - If a runtime check is possible (`php` and `vendor/` exist), render the URL
   with `php artisan tinker` or a request; otherwise report **"runtime check
   not run"** and why. Never report an unrun check as verified.
