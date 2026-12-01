@@ -1,6 +1,6 @@
 {
   "name": "statamic-kit",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "All-in-one Statamic toolkit for Claude Code: skills, agents and mods for building and maintaining Statamic sites.",
   "author": {
     "name": "Mitchell de Roode",
@@ -19,6 +19,11 @@
     "forms",
     "templates",
     "static-caching",
-    "claude-code"
+    "claude-code",
+    "claude-code-plugin",
+    "agent-skills",
+    "ai-development",
+    "page-builder",
+    "statamic-6"
   ]
 }

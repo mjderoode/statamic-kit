@@ -2,6 +2,11 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.7.3 — 2026-12-01
+
+- `plugin.json`: more keywords (`claude-code-plugin`, `agent-skills`,
+  `ai-development`, `page-builder`, `statamic-6`).
+
 ## 0.7.2 — 2026-12-01
 
 - README: badges for version, license, Claude Code plugin and Statamic 6.
