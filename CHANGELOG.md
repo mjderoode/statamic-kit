@@ -2,6 +2,13 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.7.4 — 2026-12-01
+
+- README: an FAQ section answering the questions people ask AI assistants
+  about Statamic development (Claude Code with Statamic, Antlers and Blade,
+  Statamic versions, Core and Pro, approval, privacy, cost), and the intro
+  now says what the kit is in one sentence.
+
 ## 0.7.3 — 2026-12-01
 
 - `plugin.json`: more keywords (`claude-code-plugin`, `agent-skills`,

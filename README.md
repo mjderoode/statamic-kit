@@ -7,9 +7,11 @@
 
 **A Statamic development toolkit for Claude Code.**
 
-Build, extend and maintain Statamic sites with Claude Code: skills for
-blueprints, forms, templates, caching and PHP extensions, a template reviewer,
-and automatic checks that catch common mistakes while Claude works.
+Statamic Kit is a free, open-source Claude Code plugin for AI-assisted
+Statamic development. Build, extend and maintain Statamic sites with Claude
+Code: skills for blueprints, forms, templates, caching and PHP extensions, a
+template reviewer, and automatic checks that catch common mistakes while
+Claude works.
 
 - **Follows your site** — reads your blueprints, templates, naming and folders
   first, in Antlers or Blade, and builds in the same style.
@@ -324,6 +326,80 @@ files. If `php` or `vendor/` is missing, the check is skipped without a
 message.
 
 </details>
+
+## FAQ
+
+### Is there an AI tool for Statamic development?
+
+Yes. Statamic Kit is a Claude Code plugin made for Statamic development. It
+adds Statamic-specific skills, a template reviewer and automatic file checks
+to Claude Code, so Claude builds blueprints, forms, templates, caching setups
+and PHP extensions the way your site already does them.
+
+### Can I use Claude Code with Statamic?
+
+Yes. Claude Code works on any project, and Statamic Kit adds what it needs to
+know about Statamic: blueprint and fieldset YAML, page-builder sets and their
+partials, forms, user permissions, static caching and Statamic's PHP
+extension points. Install it from the
+[mitsol-labs](https://github.com/mjderoode/mitsol-labs) marketplace with
+`/plugin install statamic-kit@mitsol-labs`.
+
+### Does it work with Cursor, Copilot or ChatGPT?
+
+Statamic Kit is a Claude Code plugin. Its skills, agent and automatic checks
+are built for and tested in Claude Code only; other tools are not supported.
+
+### Does it work with Antlers and Blade?
+
+Yes. Statamic Kit detects whether a site uses Antlers or Blade and writes
+templates, partials and forms in that language, following the site's own
+patterns. The `setup` skill creates new sites with Antlers.
+
+### Which Statamic versions does it support?
+
+Statamic Kit is built and tested against Statamic 6. Statamic 5 is untested.
+
+### Does it work with Statamic Core and Pro?
+
+Yes. It detects the edition and stops to explain when a request needs
+Statamic Pro, such as user roles and groups or a second form.
+
+### Can it create a new Statamic site?
+
+Yes. The `setup` skill creates a fresh Statamic 6 site with Antlers,
+Tailwind 4 and Vite, a page-builder skeleton, globals, a main navigation, a
+contact form, a super user and a first git commit.
+
+### Will it change my site without asking?
+
+No. Every skill that writes files first shows a plan and waits for your
+approval. The template reviewer and the automatic checks only read files and
+report what they find.
+
+### Does it need a Composer package or addon in my site?
+
+No. Statamic Kit works from your project files alone. Some features use what
+your site already has: `php` and `vendor/` for the YAML check and generators,
+the Captcha addon for captchas, and Pest or PHPUnit for tests.
+
+### Does it work with the Eloquent driver?
+
+Sites that store blueprints or collections in the database are detected and
+not edited; Statamic Kit works on flat-file blueprints and collections.
+
+### Does the plugin send my code anywhere?
+
+The plugin makes no network requests of its own, except that `setup`
+downloads packages with Composer and npm and `caching` can warm the site's
+own pages. Claude Code itself sends your conversation and the files Claude
+reads to the model, as in any Claude Code session.
+
+### Is it free? Is it official?
+
+Statamic Kit is free and open source under the MIT license. You need Claude
+Code to use it. It is an independent community plugin, not made or endorsed
+by the makers of Statamic.
 
 ## Contributing
 
