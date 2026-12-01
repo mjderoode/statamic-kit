@@ -1,5 +1,10 @@
 # Statamic Kit
 
+[![Version](https://img.shields.io/github/v/tag/mjderoode/statamic-kit?label=version)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/github/license/mjderoode/statamic-kit)](LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](https://code.claude.com)
+[![Statamic 6](https://img.shields.io/badge/Statamic-6-FF269E)](https://statamic.com)
+
 **A Statamic development toolkit for Claude Code.**
 
 Build, extend and maintain Statamic sites with Claude Code: skills for

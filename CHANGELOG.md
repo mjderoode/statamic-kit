@@ -2,6 +2,10 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.7.2 — 2026-12-01
+
+- README: badges for version, license, Claude Code plugin and Statamic 6.
+
 ## 0.7.1 — 2026-12-01
 
 - README rewritten: shorter opening with the key points first, usage
