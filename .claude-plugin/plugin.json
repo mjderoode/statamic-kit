@@ -1,6 +1,6 @@
 {
   "name": "statamic-kit",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "All-in-one Statamic toolkit for Claude Code: skills, agents and mods for building and maintaining Statamic sites.",
   "author": {
     "name": "Mitchell de Roode",
@@ -9,5 +9,16 @@
   "homepage": "https://github.com/mjderoode/statamic-kit",
   "repository": "https://github.com/mjderoode/statamic-kit",
   "license": "MIT",
-  "keywords": ["statamic", "laravel", "cms", "antlers", "blueprints"]
+  "keywords": [
+    "statamic",
+    "laravel",
+    "cms",
+    "antlers",
+    "blade",
+    "blueprints",
+    "forms",
+    "templates",
+    "static-caching",
+    "claude-code"
+  ]
 }

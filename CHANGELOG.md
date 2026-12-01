@@ -2,6 +2,15 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.7.1 — 2026-12-01
+
+- README rewritten: shorter opening with the key points first, usage
+  examples, a compact skills table, Statamic 6 stated as the tested
+  version, and "What it runs and what it accesses" moved into a collapsible
+  section (content unchanged).
+- `plugin.json`: more keywords (`blade`, `forms`, `templates`,
+  `static-caching`, `claude-code`).
+
 ## 0.7.0 — 2026-11-28
 
 - New skill `extend`: writes custom tags, modifiers, query scopes and
