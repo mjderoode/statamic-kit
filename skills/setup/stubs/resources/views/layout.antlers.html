@@ -1,20 +1,24 @@
 <!doctype html>
-<html lang="{{ site:short_locale }}">
+<html lang="{{ site:short_locale }}" class="scroll-pt-20">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0a0e14">
         <title>{{ (title ?? site:name) | sanitize }}</title>
         {{ vite src="resources/js/site.js|resources/css/site.css" }}
     </head>
-    <body class="bg-white font-sans text-ink antialiased">
-        <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
+    <body class="flex min-h-dvh flex-col bg-white font-sans text-ink antialiased">
+        <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-deep">
             Skip to content
         </a>
 
-        {{ partial:partials/sidebar }}
+        {{ partial:partials/header }}
 
-        <main id="main" class="lg:pl-60">
+        {{# pt-16 clears the fixed header. #}}
+        <main id="main" class="grow pt-16">
             {{ template_content }}
         </main>
+
+        {{ partial:partials/footer }}
     </body>
 </html>

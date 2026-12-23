@@ -23,6 +23,9 @@ NPM_DEV_PACKAGES=(
     "@tailwindcss/typography@^0.5"
     "laravel-vite-plugin@^3"
     "concurrently@^10"
+    # Self-hosted fonts, imported at the top of stubs/resources/css/site.css.
+    "@fontsource-variable/schibsted-grotesk@^5"
+    "@fontsource-variable/jetbrains-mono@^5"
 )
 # Vite itself is not in the list: the Statamic skeleton ships it, lately as
 # Vite+ (`vite` aliased to vite-plus-core and pinned in `overrides`), and

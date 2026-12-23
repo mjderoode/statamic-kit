@@ -19,13 +19,13 @@
 <section class="bg-white py-20 lg:py-28">
     <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
         {{ if heading }}
-            <h2 class="rule-accent text-section text-brand uppercase">
+            <h2 class="rule-accent text-section text-brand">
                 {{ heading }}
             </h2>
         {{ /if }}
 
         {{ if intro }}
-            <p class="mt-7 max-w-2xl text-lg leading-relaxed text-mute text-pretty">
+            <p class="mt-7 max-w-2xl text-lg leading-relaxed text-pretty text-mute">
                 {{ intro }}
             </p>
         {{ /if }}
@@ -35,14 +35,15 @@
             {{ nocache }}
             {{ form:create :in="form_handle:handle" class="space-y-7" }}
                 {{ if success }}
-                    <p class="border-l-4 border-accent bg-zinc-50 p-5 text-[15px] text-ink" role="status">
+                    <p class="border-l-4 border-accent bg-surface p-5 font-mono text-[14px] text-ink" role="status">
+                        <span class="text-accent-ink" aria-hidden="true">✓</span>
                         {{ success_message }}
                     </p>
                 {{ /if }}
 
                 {{ if errors }}
                     <div class="border-l-4 border-red-600 bg-red-50 p-5" role="alert">
-                        <p class="font-display text-sm font-semibold text-red-800">
+                        <p class="font-mono text-sm font-semibold text-red-800">
                             Please check the form and try again.
                         </p>
 
@@ -63,10 +64,10 @@
                 {{ fields }}
                     <div>
                         {{ if type != 'toggle' }}
-                            <label for="field-{{ handle }}" class="mb-2 block font-display text-xs font-semibold tracking-[0.14em] text-brand uppercase">
+                            <label for="field-{{ handle }}" class="mb-2 block font-mono text-xs font-medium text-brand lowercase">
                                 {{ display }}
                                 {{ if validate | contains('required') }}
-                                    <span class="text-accent" aria-hidden="true">*</span>
+                                    <span class="text-accent-ink" aria-hidden="true">*</span>
                                     <span class="sr-only">(required)</span>
                                 {{ /if }}
                             </label>
@@ -78,7 +79,7 @@
                                 name="{{ handle }}"
                                 rows="6"
                                 {{ if error }}aria-invalid="true" aria-describedby="error-{{ handle }}"{{ /if }}
-                                class="w-full border border-zinc-300 bg-white px-4 py-3 text-[15px] text-ink transition focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                                class="w-full border border-line bg-surface px-4 py-3 text-[15px] text-ink transition placeholder:text-mute/60 hover:border-mute/40 focus:border-brand focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-invalid:border-red-600"
                             >{{ old | sanitize }}</textarea>
                         {{ elseif type == 'toggle' }}
                             {{# Label sentence lives in `instructions`; `display` stays short
@@ -96,7 +97,7 @@
                                 <label for="field-{{ handle }}" class="text-[15px] leading-relaxed text-mute">
                                     {{ instructions ?? display }}
                                     {{ if validate | contains('accepted') or validate | contains('required') }}
-                                        <span class="text-accent" aria-hidden="true">*</span>
+                                        <span class="text-accent-ink" aria-hidden="true">*</span>
                                         <span class="sr-only">(required)</span>
                                     {{ /if }}
                                 </label>
@@ -109,7 +110,7 @@
                                 value="{{ old | sanitize }}"
                                 {{ if handle == 'email' }}autocomplete="email"{{ elseif handle == 'name' }}autocomplete="name"{{ /if }}
                                 {{ if error }}aria-invalid="true" aria-describedby="error-{{ handle }}"{{ /if }}
-                                class="w-full border border-zinc-300 bg-white px-4 py-3 text-[15px] text-ink transition focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                                class="w-full border border-line bg-surface px-4 py-3 text-[15px] text-ink transition placeholder:text-mute/60 hover:border-mute/40 focus:border-brand focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-invalid:border-red-600"
                             >
                         {{ /if }}
 
@@ -119,11 +120,8 @@
                     </div>
                 {{ /fields }}
 
-                <button
-                    type="submit"
-                    class="bg-accent px-9 py-4 font-display text-sm font-bold tracking-[0.12em] text-white uppercase transition hover:bg-brand"
-                >
-                    Send message
+                <button type="submit" class="btn cursor-pointer">
+                    Send message <span aria-hidden="true">&rarr;</span>
                 </button>
             {{ /form:create }}
             {{ /nocache }}

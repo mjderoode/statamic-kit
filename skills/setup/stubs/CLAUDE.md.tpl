@@ -122,7 +122,11 @@ this in `ResolveRedirect`; an entry with a `redirect` value and no resolvable ta
 The main menu is a Statamic navigation, `main`: `content/navigation/main.yaml` holds the
 config and `content/trees/navigation/main.yaml` the tree. Editors change it under
 Navigation in the CP. It is rendered with `{{ nav:main }}` in
-`resources/views/partials/sidebar.antlers.html`. Like the page tree, the nav tree
+`resources/views/partials/header.antlers.html` (desktop bar with a dropdown for
+children, plus the mobile menu) and, top level only, in
+`resources/views/partials/footer.antlers.html`. The header is fixed;
+`resources/js/site.js` hides it while scrolling down and shows it again on the
+way up, near the top, while the mobile menu is open and when focus moves into it. Like the page tree, the nav tree
 references entries by **id**, never by slug. After editing it by hand run
 `php please stache:clear`.
 
@@ -191,17 +195,31 @@ site handle); the files directly in `content/globals/` only carry the title.
 ### Styling
 
 Brand tokens are declared in `@theme` in `resources/css/site.css` — use `bg-brand`,
-`text-accent`, `bg-deep`, `text-ink`, `text-mute` and the `text-display` / `text-section`
-sizes rather than raw hex. `.rule-accent` draws the short accent bar above section
-headings. Restyling the site means changing that one `@theme` block, not the partials.
+`text-accent`, `bg-deep`, `text-ink`, `text-mute`, `bg-surface`, `border-line`,
+`text-accent-ink` and the `text-display` / `text-section` sizes rather than raw hex.
+The accent is loud (lime): use it for fills and markers, and `accent-ink` when it
+has to be text on a light background.
+
+Shared components, also in `site.css`:
+
+- `.on-dark` — a dark section: deep background, white text, markers in the accent.
+- `.eyebrow` — small mono label rendered as `// label`.
+- `.rule-accent` — the short bar above a section heading.
+- `.btn` / `.btn-ghost` — mono buttons drawn as `[ label → ]`.
+- `.bg-grid` — faint grid texture for dark sections.
+- `.cursor` — blinking `_` after the wordmark.
+- `.prose-site` — colours for Bard/prose copy on light sections (add it next to `prose`).
+
+Restyling the site starts with the `@theme` block; the components follow the tokens.
 
 Tailwind 4 has no config file; it compiles from a source scan, and `@source "../views"`
 plus `@source "../../content"` in `site.css` are what make Antlers templates and content
 visible to it. **Rebuild after adding utility classes** or they will not appear.
 
-Fonts start as the system stack. To self-host, put woff2 files in `public/fonts`, add
-`@font-face` rules to `site.css` and point `--font-sans` / `--font-display` at them.
-Don't reach for the Google Fonts CDN.
+Fonts are self-hosted through `@fontsource-variable` packages (Schibsted Grotesk and
+JetBrains Mono), imported at the top of `site.css` and bundled by Vite. To swap one,
+install another `@fontsource-variable/*` package, change the import and the
+`--font-*` token. Don't reach for the Google Fonts CDN.
 
 ### Images
 

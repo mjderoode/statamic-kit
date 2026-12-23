@@ -1,25 +1,29 @@
 {{#
     Numbered statements, all on the page rather than behind tabs — everything
-    stays readable and indexable. Numbers come from `count`, so reordering in
-    the CP never leaves a stale label behind.
+    stays readable and indexable. Numbers come from `count` (zero-padded to two
+    digits), so reordering in the CP never leaves a stale label behind.
 #}}
 
-<section class="bg-zinc-50 py-24 lg:py-32">
+<section class="bg-surface py-24 lg:py-32">
     <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
         {{ if heading }}
-            <h2 class="rule-accent max-w-3xl text-section text-balance text-brand uppercase">
+            <h2 class="rule-accent max-w-3xl text-section text-balance text-brand">
                 {{ heading }}
             </h2>
         {{ /if }}
 
-        <ol class="mt-14 grid border-t border-l border-zinc-200 sm:grid-cols-2 lg:grid-cols-3">
+        <ol class="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {{ items }}
-                <li class="flex flex-col gap-5 border-r border-b border-zinc-200 p-8 transition hover:bg-white">
-                    <span class="font-display text-4xl font-bold text-accent tabular-nums" aria-hidden="true">{{ count }}</span>
+                <li class="group relative flex flex-col gap-6 bg-surface p-8 transition hover:bg-white">
+                    <span class="font-mono text-sm font-medium text-accent-ink tabular-nums" aria-hidden="true">
+                        {{ if count < 10 }}0{{ /if }}{{ count }}<span class="text-mute/50">/</span>
+                    </span>
 
-                    <p class="text-[15px] leading-relaxed text-mute">
+                    <p class="text-[16px] leading-relaxed text-ink">
                         {{ statement }}
                     </p>
+
+                    <span class="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
                 </li>
             {{ /items }}
         </ol>

@@ -1,0 +1,41 @@
+{{# Site footer: wordmark, the top level of the main navigation, social profiles. #}}
+
+<footer class="on-dark relative overflow-hidden border-t border-white/10">
+    <div class="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-7xl px-6 pt-16 pb-10 sm:px-10 lg:px-14">
+        <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+            <a href="/" class="block">
+                {{ if brand:logo }}
+                    {{ brand:logo }}
+                        <img src="{{ url }}" alt="{{ brand:logo_alt ?? site:name }}" class="h-10 w-auto">
+                    {{ /brand:logo }}
+                {{ else }}
+                    <span class="cursor font-mono text-2xl font-semibold tracking-tight lowercase"><span class="text-white/40" aria-hidden="true">~/</span>{{ brand:wordmark ?? site:name }}</span>
+                {{ /if }}
+            </a>
+
+            <nav aria-label="Footer">
+                <ul class="grid grid-cols-2 gap-x-10 gap-y-2 sm:grid-cols-3">
+                    {{ nav:main max_depth="1" }}
+                        <li>
+                            <a href="{{ url }}" class="font-mono text-[13px] text-white/60 lowercase transition hover:text-accent">
+                                ./{{ title }}
+                            </a>
+                        </li>
+                    {{ /nav:main }}
+                </ul>
+            </nav>
+        </div>
+
+        <div class="mt-14 flex flex-col-reverse gap-6 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p class="font-mono text-xs text-white/45">
+                &copy; {{ now format="Y" }} {{ brand:wordmark ?? site:name }}
+                <span class="mx-2 text-white/20" aria-hidden="true">·</span>
+                <span class="text-(--mark)" aria-hidden="true">$</span> built with Statamic
+            </p>
+
+            {{ partial:partials/social list_class="-ml-2 sm:ml-0 sm:-mr-2" }}
+        </div>
+    </div>
+</footer>

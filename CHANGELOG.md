@@ -2,6 +2,22 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.8.0 — 2026-12-23
+
+- `setup`: new default frontend for scaffolded sites, "terminal, but tidy".
+  A dark base with one lime accent, light sections for reading, Schibsted
+  Grotesk and JetBrains Mono self-hosted through `@fontsource-variable`
+  (bundled by Vite, no CDN), mono labels (`// label`) and bracketed buttons.
+  The main menu moves from the left rail to a fixed top header that slides
+  away while scrolling down and returns on scroll up (never while the mobile
+  menu is open or focus is inside it), with a dropdown for child items. New
+  footer with the wordmark, the top level of the menu and the social
+  profiles. All eleven page-builder blocks, the 404 page and the default
+  template are restyled; blueprints, globals and the navigation are
+  unchanged. The `sidebar` partial is replaced by `header`, `footer` and a
+  shared `social` partial, and the generated `CLAUDE.md` documents the new
+  tokens and components.
+
 ## 0.7.5 — 2026-12-23
 
 - `setup`: the scaffolder works again with the current Statamic skeleton,

@@ -1,0 +1,110 @@
+{{#
+    Fixed top bar. resources/js/site.js slides it away while scrolling down and
+    brings it back on the way up (data-hidden). Below lg the menu collapses into
+    #site-nav, opened by the toggle (data-open); the bar never hides while it is open.
+    Links come from the `main` navigation (Navigation → Main in the CP).
+#}}
+
+<header
+    id="site-header"
+    class="on-dark fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-deep/95 backdrop-blur-md transition-transform duration-300 ease-out data-hidden:-translate-y-full"
+>
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-6 sm:px-10 lg:px-14">
+        <a href="/" class="flex shrink-0 items-center">
+            {{ if brand:logo }}
+                {{ brand:logo }}
+                    <img src="{{ url }}" alt="{{ brand:logo_alt ?? site:name }}" class="h-8 w-auto">
+                {{ /brand:logo }}
+            {{ else }}
+                <span class="cursor font-mono text-[15px] font-semibold tracking-tight text-white lowercase"><span class="text-white/40" aria-hidden="true">~/</span>{{ brand:wordmark ?? site:name }}</span>
+            {{ /if }}
+        </a>
+
+        <nav aria-label="Main" class="hidden lg:block">
+            <ul class="flex items-center gap-1">
+                {{ nav:main }}
+                    <li class="group relative">
+                        <a
+                            href="{{ url }}"
+                            {{ if is_current }}aria-current="page"{{ /if }}
+                            class="flex items-center gap-1.5 px-3 py-2 font-mono text-[13px] lowercase transition {{ if is_current or is_parent }}text-accent{{ else }}text-white/65 hover:text-white{{ /if }}"
+                        >
+                            <span class="{{ if is_current or is_parent }}opacity-100{{ else }}opacity-0 group-hover:opacity-40{{ /if }} transition" aria-hidden="true">&gt;</span>{{ title }}
+                        </a>
+
+                        {{ if children }}
+                            <ul class="invisible absolute top-full left-0 min-w-52 translate-y-1 border border-white/10 bg-deep p-2 opacity-0 shadow-2xl shadow-black/40 transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                                {{ children }}
+                                    <li>
+                                        <a
+                                            href="{{ url }}"
+                                            {{ if is_current }}aria-current="page"{{ /if }}
+                                            class="block px-3 py-2 font-mono text-[13px] lowercase transition {{ if is_current }}text-accent{{ else }}text-white/65 hover:bg-white/5 hover:text-white{{ /if }}"
+                                        >
+                                            {{ title }}
+                                        </a>
+                                    </li>
+                                {{ /children }}
+                            </ul>
+                        {{ /if }}
+                    </li>
+                {{ /nav:main }}
+            </ul>
+        </nav>
+
+        <div class="flex items-center gap-2">
+            {{ partial:partials/social list_class="hidden lg:flex" }}
+
+            <button
+                type="button"
+                id="nav-toggle"
+                aria-controls="site-nav"
+                aria-expanded="false"
+                class="group -mr-2 inline-flex items-center gap-2 p-2 font-mono text-[13px] text-white/80 lg:hidden"
+            >
+                <span class="group-aria-expanded:hidden">menu</span>
+                <span class="hidden group-aria-expanded:inline">close</span>
+                <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="group-aria-expanded:hidden" stroke-linecap="square" d="M4 8h16M4 16h16" />
+                    <path class="hidden group-aria-expanded:block" stroke-linecap="square" d="M6 6l12 12M18 6 6 18" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="site-nav" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 px-6 pt-4 pb-8 data-open:block sm:px-10 lg:hidden">
+        <nav aria-label="Main (mobile)">
+            <ul class="flex flex-col">
+                {{ nav:main }}
+                    <li class="border-b border-white/10">
+                        <a
+                            href="{{ url }}"
+                            {{ if is_current }}aria-current="page"{{ /if }}
+                            class="flex items-center gap-2 py-3.5 font-mono text-[15px] lowercase {{ if is_current or is_parent }}text-accent{{ else }}text-white/80{{ /if }}"
+                        >
+                            <span class="text-(--mark) {{ unless is_current or is_parent }}opacity-30{{ /unless }}" aria-hidden="true">&gt;</span>{{ title }}
+                        </a>
+
+                        {{ if children }}
+                            <ul class="mb-3 ml-5 border-l border-white/10">
+                                {{ children }}
+                                    <li>
+                                        <a
+                                            href="{{ url }}"
+                                            {{ if is_current }}aria-current="page"{{ /if }}
+                                            class="block py-2 pl-4 font-mono text-[14px] lowercase {{ if is_current }}text-accent{{ else }}text-white/60{{ /if }}"
+                                        >
+                                            {{ title }}
+                                        </a>
+                                    </li>
+                                {{ /children }}
+                            </ul>
+                        {{ /if }}
+                    </li>
+                {{ /nav:main }}
+            </ul>
+        </nav>
+
+        {{ partial:partials/social list_class="mt-6 -ml-2" }}
+    </div>
+</header>
