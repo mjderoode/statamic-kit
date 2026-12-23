@@ -16,7 +16,8 @@
       does nothing at all, silently.
 #}}
 
-<section class="bg-white py-20 lg:py-28">
+{{# The section id is the form handle, so a link to `#contact` jumps to the contact form. #}}
+<section {{ if form_handle }}id="{{ form_handle:handle }}" {{ /if }}class="bg-white scroll-mt-20 py-20 lg:py-28">
     <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
         {{ if heading }}
             <h2 class="rule-accent text-section text-brand">

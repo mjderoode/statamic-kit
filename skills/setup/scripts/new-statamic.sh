@@ -318,6 +318,8 @@ if [[ $BARE -eq 0 ]]; then
     mkdir -p resources/forms && cp -R "$STUBS/resources/forms/." resources/forms/
     mkdir -p app/Modifiers && cp -R "$STUBS/app/Modifiers/." app/Modifiers/
     cp -R "$STUBS/content/." content/
+    # Placeholder images the sample home page uses (the `assets` container's disk).
+    mkdir -p public/assets && cp -R "$STUBS/public/assets/." public/assets/
 
     blocks=$(find resources/views/blocks -name '*.antlers.html' | wc -l | tr -d ' ')
     note "$blocks block partials, main navigation, globals social/brand, contact form, AutoLink modifier"

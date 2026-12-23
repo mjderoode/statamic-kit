@@ -113,7 +113,7 @@ slash command (see [Skills](#skills)).
 ### New sites
 
 A fresh Statamic 6 site with Antlers, Tailwind 4 and Vite, a page-builder
-skeleton, a home page, globals, a main navigation, a contact form, a super
+skeleton, a home page with a sample of every block, globals, a main navigation, a contact form, a super
 user and a first git commit — on [MageBox](https://github.com/qoliber/magebox)
 (`https://<name>.test`) or with `php artisan serve`.
 

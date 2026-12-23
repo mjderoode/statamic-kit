@@ -2,6 +2,18 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.8.1 — 2026-12-23
+
+- `setup`: the scaffolded home page now shows one sample of every
+  page-builder block (hero, page header, highlights, rich text, two columns,
+  image band, directory, people, video, form, CTA panels), with copy that
+  explains each block, so a new site shows what it can do from the first
+  load. Two placeholder images in the theme's colours ship in
+  `public/assets` for the hero, image band and people blocks. The `form`
+  block's section gets the form handle as its id, so `#contact` links jump
+  to the contact form. The generated `CLAUDE.md` says the home page is a
+  showcase to trim.
+
 ## 0.8.0 — 2026-12-23
 
 - `setup`: new default frontend for scaffolded sites, "terminal, but tidy".

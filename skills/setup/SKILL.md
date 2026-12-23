@@ -64,8 +64,8 @@ Present, before running anything:
   option. **Never** propose `test`, `password`, `secret` or any other weak
   default.
 - **What gets created**: Statamic 6 + Laravel, `.env`, Tailwind 4 + Vite
-  (built once), the page-builder skeleton (blueprint, block partials, home
-  page), globals, the main navigation, the contact form, the super user,
+  (built once), the page-builder skeleton (blueprint, block partials, a home
+  page with one sample of every block and two placeholder images), globals, the main navigation, the contact form, the super user,
   `CLAUDE.md`, and a first commit on `main`. With `--bare` (only if asked):
   Statamic + `CLAUDE.md` only.
 - Blockers from step 2, if any.

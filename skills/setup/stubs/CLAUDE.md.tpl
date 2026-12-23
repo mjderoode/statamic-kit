@@ -83,6 +83,13 @@ switched off in the CP needs no guard in the template. That is the mechanism for
 that exists on every page but renders on only some of them: ship it disabled and let an
 editor switch it on, rather than rebuilding the content later.
 
+The scaffolded home page holds one sample of every block, with copy that explains
+the block, plus two placeholder images in `public/assets` (`placeholder-wide.png`,
+`placeholder-portrait.png`). It is a showcase: replace the copy, switch off or delete
+the blocks this site does not need (the `page_header` there is only for show), and
+delete the placeholders once nothing uses them. The `form` block's section id is the
+form handle, which is why `#contact` links jump to it.
+
 Choosing between the similar blocks:
 
 - `hero` is the full-bleed homepage banner; interior pages use `page_header`.
