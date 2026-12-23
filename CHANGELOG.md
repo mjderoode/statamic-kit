@@ -2,6 +2,14 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.7.5 — 2026-12-23
+
+- `setup`: the scaffolder works again with the current Statamic skeleton,
+  which ships Vite+ (`vite` aliased to vite-plus-core and pinned in
+  `overrides`). It no longer installs `vite@^8` on top of that (npm failed
+  with EOVERRIDE), keeps the skeleton's own `vite.config.ts` instead of
+  adding a second config beside it, and no longer hides npm's error output.
+
 ## 0.7.4 — 2026-12-01
 
 - README: an FAQ section answering the questions people ask AI assistants

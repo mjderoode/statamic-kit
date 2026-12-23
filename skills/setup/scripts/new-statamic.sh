@@ -22,9 +22,11 @@ NPM_DEV_PACKAGES=(
     "@tailwindcss/vite@^4"
     "@tailwindcss/typography@^0.5"
     "laravel-vite-plugin@^3"
-    "vite@^8"
     "concurrently@^10"
 )
+# Vite itself is not in the list: the Statamic skeleton ships it, lately as
+# Vite+ (`vite` aliased to vite-plus-core and pinned in `overrides`), and
+# installing `vite@^8` on top of that fails with npm EOVERRIDE.
 
 # ---------------------------------------------------------------------------
 # Defaults
@@ -286,9 +288,16 @@ fi
 
 step "Installing the front-end toolchain"
 
-npm install --silent --save-dev "${NPM_DEV_PACKAGES[@]}"
+# --loglevel=error, not --silent: --silent also hides npm's own error, which
+# leaves only "Failed." when the install breaks.
+npm install --loglevel=error --no-fund --save-dev "${NPM_DEV_PACKAGES[@]}"
 
-cp "$STUBS/vite.config.js" vite.config.js
+# Keep the skeleton's own Vite config when it has one (vite.config.ts with
+# Vite+ since late 2026); it already uses the same entries. A second config
+# beside it would silently win, so only fall back to the stub when none exists.
+if ! compgen -G "vite.config.*" >/dev/null; then
+    cp "$STUBS/vite.config.js" vite.config.js
+fi
 mkdir -p resources/css resources/js
 cp "$STUBS/resources/css/site.css" resources/css/site.css
 cp "$STUBS/resources/js/site.js" resources/js/site.js
@@ -385,7 +394,7 @@ note "$EMAIL (password as chosen)"
 
 step "Building assets and clearing caches"
 
-npm run build --silent
+npm run build --loglevel=error
 "$PHP" please stache:clear
 "$PHP" please cache:clear
 
