@@ -2,6 +2,18 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.9.0 — 2026-12-25
+
+- New skill `convert`: rebuilds the homepage of an existing website (a URL or
+  a local HTML file) on a clean `setup` site. Header and footer become
+  navigations and globals, the rest reusable page-builder blocks with the
+  real text, colours and fonts into the theme. It runs in four phases (fetch and
+  analyse, map and theme, build and compare, tweaks), stops after each for
+  review, documents its choices in `docs/conversion/` and commits per phase
+  and per tweak. When git has no identity it commits with a one-off
+  `git -c user.name=… -c user.email=…` and never changes the git config.
+  The README lists what it fetches and runs.
+
 ## 0.8.1 — 2026-12-23
 
 - `setup`: the scaffolded home page now shows one sample of every

@@ -9,14 +9,14 @@
 
 Statamic Kit is a free, open-source Claude Code plugin for AI-assisted
 Statamic development. Build, extend and maintain Statamic sites with Claude
-Code: skills for blueprints, forms, templates, caching and PHP extensions, a
-template reviewer, and automatic checks that catch common mistakes while
+Code: skills for blueprints, forms, templates, caching and PHP extensions,
+homepage conversion, a template reviewer, and automatic checks that catch common mistakes while
 Claude works.
 
 - **Follows your site** — reads your blueprints, templates, naming and folders
   first, in Antlers or Blade, and builds in the same style.
-- **Plan first** — every writing skill shows a plan and waits for your
-  approval before it touches a file.
+- **Plan first** — writing skills show a plan and wait for your approval
+  before they touch a file; `convert` works in phases and stops after each.
 - **Checks built in** — YAML validated with your site's own parser, missing
   partials and blueprints flagged, templates reviewed against your blueprints.
 - **Plain language** — ask in English or Dutch; no slash commands needed.
@@ -104,8 +104,12 @@ My change doesn't show up on the live site.
 Review the FAQ block's template.
 ```
 
+```text
+Rebuild the homepage of https://example.com on this site.
+```
+
 The kit finds the relevant parts of your site, presents a plan, and writes
-only after you approve. Each skill can also be started directly with its
+only after you approve (a conversion instead stops after each phase). Each skill can also be started directly with its
 slash command (see [Skills](#skills)).
 
 ## What can it do?
@@ -116,6 +120,16 @@ A fresh Statamic 6 site with Antlers, Tailwind 4 and Vite, a page-builder
 skeleton, a home page with a sample of every block, globals, a main navigation, a contact form, a super
 user and a first git commit — on [MageBox](https://github.com/qoliber/magebox)
 (`https://<name>.test`) or with `php artisan serve`.
+
+### Converting a website
+
+Rebuild the homepage of an existing site (a URL or a local HTML file) on a
+clean `setup` site: header and footer into navigations and globals, the rest
+into reusable page-builder blocks with the real text, the colours and fonts
+into the theme. Images become placeholders and working functionality (search,
+maps, logins) is rebuilt in looks only. It runs in four phases (analyse, map
+and theme, build and compare, small tweaks), stops after each for your
+review, and documents its choices in `docs/conversion/`.
 
 ### Content structure
 
@@ -189,6 +203,7 @@ user and a first git commit — on [MageBox](https://github.com/qoliber/magebox)
 | Skill | What it does |
 |---|---|
 | `/statamic-kit:setup` | Creates a new Statamic 6 site with a starter foundation. Not for existing sites. |
+| `/statamic-kit:convert` | Rebuilds the homepage of an existing website on a clean `setup` site, in four phases. |
 | `/statamic-kit:blueprints` | Collections, taxonomies, globals, navigations, asset containers, blueprints, fieldsets, the user blueprint and page-builder blocks with their partials. |
 | `/statamic-kit:forms` | Forms with config, validation, templates, uploads, email, AJAX/Precognition and spam protection. |
 | `/statamic-kit:users` | User roles and groups with Statamic's exact permission strings. |
@@ -229,6 +244,10 @@ to Claude only when they find something. They never write files.
 - **No Composer package needed** in your site. Some features use what the
   site already has: `php` and `vendor/` for the YAML check, generators and
   cache commands; the Captcha addon for captchas; Pest or PHPUnit for tests.
+- **For `convert`:** a site as `setup` leaves it, `git` and `curl`, and
+  headless Playwright (`playwright-cli`, or `npx playwright`) to measure and
+  compare pages; without it the skill works from the HTML and CSS only.
+  `python3` serves a local source file.
 - Sites that store blueprints or collections in the database (Eloquent
   driver) are detected and not edited.
 
@@ -241,21 +260,25 @@ paths and stay silent; the `setup` skill needs `bash` and `perl`, so use WSL.
 
 ### Network
 
-- The mods, the agent and all skills except `setup` send, upload and fetch
-  nothing, and call no external service or API.
+- The mods, the agent and all skills except `setup` and `convert` send,
+  upload and fetch nothing (apart from the cache warming below), and call no
+  external service or API.
+- `convert` fetches the page you name (see below).
 - `setup` runs Composer and npm, which download packages.
 - `caching` can run `php please static:warm`, which requests only the site's
   own pages at its `APP_URL`.
 
 ### Data
 
-The plugin keeps no logs, caches or files of its own, and collects no
-personal data.
+The plugin keeps no logs or caches and collects no personal data. The only
+files of its own are `convert`'s temporary screenshots and server logs (see
+below).
 
 ### Files
 
 The skills read the Statamic project you have open and write to it only
-after you approve a plan, through Claude Code's normal edit permissions. The
+after you approve a plan (for `convert`, see below), through Claude Code's
+normal edit permissions. The
 `template-reviewer` agent can only read (Read, Grep, Glob). The mods read
 project files after Claude writes or edits one, and only return text to
 Claude.
@@ -294,6 +317,34 @@ TLS certificates under `~/.magebox` and the `.test` domain. `magebox stop`
 removes the vhost and the pool, but the certificates and a line in MageBox's
 PHP ini file stay behind. `setup` never writes into an existing project
 directory.
+
+### `convert`
+
+Starting a conversion is the go-ahead for its first phase, which writes
+`docs/conversion/` and commits without a separate plan. It stops after each
+phase, and your approval starts the next; phase 2 writes the theme (and may
+add a font package), phase 3 builds the content structure and content, phase
+4 applies small tweaks, one commit each.
+
+- **Fetching:** `curl` requests the URL you give. Headless Playwright
+  (`playwright-cli`, or `npx -y playwright`, which downloads the package
+  from npm if needed) loads that page (also when the site refuses `curl`),
+  including whatever the page itself loads from other hosts, and runs its
+  scripts in the headless browser. A local source file is read from the path
+  you give and served by a temporary `python3 -m http.server` on 127.0.0.1
+  (port 8765), which serves that file's whole folder. `lsof` checks that a
+  port is free first.
+- **Temporary files:** screenshots, server logs and pid files go into a
+  `mktemp -d` folder outside your site. The skill does not delete it.
+- **Building:** `npm install -D` for a free `@fontsource` font package
+  (downloads from npm), `npm run build`, and, to compare the rebuild, a
+  request to the site's `APP_URL`; only when that does not answer, PHP's
+  built-in server with Laravel's router on 127.0.0.1 (port 8766, or the next
+  free one); `uuidgen` for entry ids. These run the
+  project's own code. It stops the servers it started (`kill`).
+- **Git:** commits in your site's repository. When git has no identity it
+  uses `git -c user.name=… -c user.email=…` for that commit only; it never
+  changes your git config.
 
 ### `extend`
 
@@ -373,8 +424,9 @@ contact form, a super user and a first git commit.
 
 ### Will it change my site without asking?
 
-No. Every skill that writes files first shows a plan and waits for your
-approval. The template reviewer and the automatic checks only read files and
+No. Skills that write files first show a plan and wait for your approval;
+`convert` starts when you ask for a conversion and stops after each of its
+phases. The template reviewer and the automatic checks only read files and
 report what they find.
 
 ### Does it need a Composer package or addon in my site?
@@ -390,9 +442,10 @@ not edited; Statamic Kit works on flat-file blueprints and collections.
 
 ### Does the plugin send my code anywhere?
 
-The plugin makes no network requests of its own, except that `setup`
-downloads packages with Composer and npm and `caching` can warm the site's
-own pages. Claude Code itself sends your conversation and the files Claude
+The plugin uploads nothing of yours. Its network requests are `setup`
+downloading packages with Composer and npm, `caching` warming the site's own
+pages, and `convert` fetching the page you name (and downloading a font or
+Playwright package from npm when needed). Claude Code itself sends your conversation and the files Claude
 reads to the model, as in any Claude Code session.
 
 ### Is it free? Is it official?
