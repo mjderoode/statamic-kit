@@ -246,6 +246,12 @@ set_env() {
 set_env APP_NAME "\"$PROJECT_NAME\""
 set_env APP_URL "$SITE_URL"
 set_env APP_LOCALE "$LANG_CODE"
+# Statamic Pro on from the start: several forms, roles and multisite just work.
+# Free in development; a production site needs a Pro license.
+set_env STATAMIC_PRO_ENABLED true
+if [[ -f .env.example ]] && grep -q "^STATAMIC_PRO_ENABLED=" .env.example; then
+    perl -i -pe 's/^STATAMIC_PRO_ENABLED=.*/STATAMIC_PRO_ENABLED=true/' .env.example
+fi
 if [[ $USE_MAGEBOX -eq 1 ]]; then
     # MageBox ships Mailpit on 1025, not the 2525 the generated .env carries.
     set_env MAIL_MAILER smtp

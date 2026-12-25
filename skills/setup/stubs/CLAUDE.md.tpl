@@ -10,6 +10,10 @@ git. Git is the source of truth — anything edited in a production control pane
 the next time you deploy.
 
 Stack: Statamic 6, Laravel, PHP __PHP_VERSION__, Tailwind 4 via Vite, Antlers templates.
+
+**Statamic Pro is on** (`STATAMIC_PRO_ENABLED=true` in `.env`), so several forms,
+roles and multisite are available. Pro is free in local development; buy a Pro
+license before the site goes to production.
 <!-- magebox -->
 Local env is MageBox at **__SITE_URL__**, CP at `/cp`.
 <!-- /magebox -->

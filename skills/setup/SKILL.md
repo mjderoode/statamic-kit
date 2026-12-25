@@ -73,6 +73,9 @@ Present, before running anything:
   page with one sample of every block and two placeholder images), globals, the main navigation, the contact form, the super user,
   `CLAUDE.md`, and a first commit on `main`. With `--bare` (only if asked):
   Statamic + `CLAUDE.md` only.
+- **Statamic Pro** switched on (`STATAMIC_PRO_ENABLED=true`), so several
+  forms, roles and multisite work from the start. Say that Pro is free in
+  local development and that a production site needs a Pro license.
 - Blockers from step 2, if any.
 
 Then **stop and wait for approval — no Bash that creates or installs
@@ -158,6 +161,8 @@ Tell the user:
 - How to work on it: `cd <dir>/<name>`, `npm run dev` for Vite; without
   MageBox, `"$PHP" artisan serve` to serve it.
 - That `CLAUDE.md` in the new project lists its conventions and traps.
+- That Statamic Pro is on, and a Pro license is needed before the site goes
+  to production.
 - For a locale other than English and Dutch: the template strings stay
   English until a `lang/<lang>.json` with their translations is added
   (`lang/nl.json` in a Dutch site shows which strings there are).
@@ -168,5 +173,5 @@ Tell the user:
 ## Out of scope
 
 Changing an existing site (blueprints, forms, templates, users skills), Blade
-templates, multisite, the Eloquent driver, Pro features, starter kits, other
+templates, configuring multisite or roles, the Eloquent driver, starter kits, other
 local hosts (Herd, Valet, Sail), and content beyond the home page.

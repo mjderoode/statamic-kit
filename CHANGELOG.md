@@ -2,6 +2,16 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.9.2 — 2026-12-25
+
+- `setup`: new sites run Statamic Pro (`STATAMIC_PRO_ENABLED=true` in `.env`
+  and `.env.example`), so several forms, roles and multisite work from the
+  start. The plan and the generated `CLAUDE.md` say a production site needs
+  a Pro license.
+- `convert`: a form on the source is added next to the existing forms; the
+  sample `contact` form stays. The Core replacement route is gone; a site
+  that still runs Core gets the Core stop at checkpoint 2.
+
 ## 0.9.1 — 2026-12-25
 
 - `setup`: the plan includes the site's language (from the request: a Dutch

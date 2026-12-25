@@ -244,10 +244,8 @@ and write in the same turn, without stopping for a second approval.
    an ambiguity the mapping does not settle.
 2. **Form — the `forms` skill**, when the mapping has one: Skill tool with
    `statamic-kit:forms` and the same kind of pre-approved plan: the form
-   handle, title, fields with labels and validation, `store`, and — when
-   the mapping replaces the sample form — "replace the sample form
-   `contact`: delete its config and blueprint, the site keeps one form".
-   The `form` set's partial and fields go in the `blueprints` call.
+   handle, title, fields with labels and validation, and `store`. The
+   `form` set's partial and fields go in the `blueprints` call.
 3. **Header and footer — the `templates` skill**, when the header or footer
    partials must change (the header button from `brand`, a footer
    navigation): Skill tool with `statamic-kit:templates` and the same kind
@@ -701,11 +699,10 @@ shows it (the text does not change).
   does not use stay available; they are not deleted.
 - A **form** on the source (newsletter, contact) → the kit's `form` set plus
   a Statamic form named after it (`nieuwsbrief`), with the source's fields,
-  labels and button text. On **Core** (one form): when the only form is the
-  setup's sample `contact`, the mapping **replaces** it — delete `contact`
-  and create the source's form, so the site keeps one form — and
-  `mapping.md` says so. When the site already has a form of its own, that
-  is the Core stop: ask at checkpoint 2 (extend that form, or enable Pro).
+  labels and button text. It is added next to the forms already there; the
+  setup's sample `contact` form stays, like the sample sets. Sites from
+  `setup` run Pro, so a second form is fine; on a site that runs Core the
+  Core stop applies: ask at checkpoint 2.
 
 #### Building
 
