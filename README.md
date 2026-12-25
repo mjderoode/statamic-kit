@@ -10,7 +10,7 @@
 Statamic Kit is a free, open-source Claude Code plugin for AI-assisted
 Statamic development. Build, extend and maintain Statamic sites with Claude
 Code: skills for blueprints, forms, templates, caching and PHP extensions,
-homepage conversion, a template reviewer, and automatic checks that catch common mistakes while
+homepage conversion, site identification (colours, type and blocks of any page), a template reviewer, and automatic checks that catch common mistakes while
 Claude works.
 
 - **Follows your site** — reads your blueprints, templates, naming and folders
@@ -204,6 +204,7 @@ review, and documents its choices in `docs/conversion/`.
 |---|---|
 | `/statamic-kit:setup` | Creates a new Statamic 6 site with a starter foundation. Not for existing sites. |
 | `/statamic-kit:convert` | Rebuilds the homepage of an existing website on a clean `setup` site, in four phases. |
+| `/statamic-kit:identify` | Reports a page's colours (with hover and active states), typography, shape and blocks, or a brand palette from a social profile or images: one readable page with embedded JSON. Needs no Statamic site. |
 | `/statamic-kit:blueprints` | Collections, taxonomies, globals, navigations, asset containers, blueprints, fieldsets, the user blueprint and page-builder blocks with their partials. |
 | `/statamic-kit:forms` | Forms with config, validation, templates, uploads, email, AJAX/Precognition and spam protection. |
 | `/statamic-kit:users` | User roles and groups with Statamic's exact permission strings. |
@@ -248,6 +249,10 @@ to Claude only when they find something. They never write files.
   headless Playwright (`playwright-cli`, or `npx playwright`) to measure and
   compare pages; without it the skill works from the HTML and CSS only.
   `python3` serves a local source file.
+- **For `identify`:** `curl`, headless Playwright for rendered measurements
+  (without it, HTML and CSS only), and `python3` for the palette script
+  (it creates a venv with pillow and numpy). Social profiles need a visible
+  Playwright window to log in to.
 - Sites that store blueprints or collections in the database (Eloquent
   driver) are detected and not edited.
 
@@ -260,25 +265,32 @@ paths and stay silent; the `setup` skill needs `bash` and `perl`, so use WSL.
 
 ### Network
 
-- The mods, the agent and all skills except `setup` and `convert` send,
-  upload and fetch nothing (apart from the cache warming below), and call no
-  external service or API.
+- The mods, the agent and all skills except `setup`, `convert` and
+  `identify` send, upload and fetch nothing (apart from the cache warming
+  below), and call no external service or API.
 - `convert` fetches the page you name (see below).
+- `identify` fetches the page or profile you name, downloads pillow and
+  numpy from PyPI for its palette script, and, when the Claude artifacts
+  connector is available, publishes its report as a private artifact (see
+  below).
 - `setup` runs Composer and npm, which download packages.
 - `caching` can run `php please static:warm`, which requests only the site's
   own pages at its `APP_URL`.
 
 ### Data
 
-The plugin keeps no logs or caches and collects no personal data. The only
-files of its own are `convert`'s temporary screenshots and server logs (see
-below).
+The plugin collects no personal data. The only files of its own are
+`convert`'s and `identify`'s temporary screenshots and server logs, and
+`identify`'s browser profile for social logins in
+`~/.cache/statamic-kit/identify-browser/` (see below).
 
 ### Files
 
 The skills read the Statamic project you have open and write to it only
 after you approve a plan (for `convert`, see below), through Claude Code's
-normal edit permissions. The
+normal edit permissions. The exception is `identify`, which changes nothing
+in your project: without the artifacts connector it writes only its report
+folder `./site-identity-<name>/` in the current directory. The
 `template-reviewer` agent can only read (Read, Grep, Glob). The mods read
 project files after Claude writes or edits one, and only return text to
 Claude.
@@ -317,6 +329,33 @@ TLS certificates under `~/.magebox` and the `.test` domain. `magebox stop`
 removes the vhost and the pool, but the certificates and a line in MageBox's
 PHP ini file stay behind. `setup` never writes into an existing project
 directory.
+
+### `identify`
+
+Asking for an identification is the go-ahead; there is no plan step,
+because it changes nothing in your project.
+
+- **Fetching:** as `convert` (`curl`, headless Playwright, a temporary
+  `python3 -m http.server` on 127.0.0.1 port 8765 for a local file). It
+  also hovers and presses buttons and links in the headless browser to read
+  their hover and active colours.
+- **Social profiles:** opens a **visible** Playwright window with a
+  persistent profile in `~/.cache/statamic-kit/identify-browser/`; you log
+  in yourself, Claude never types credentials. That profile keeps your
+  login between runs; delete the folder to remove it. The report names only
+  the profile analysed, never your account, and contains no cookies or
+  session data. Image URLs are read from the page and downloaded with
+  `curl`.
+- **Palette script:** `skills/identify/scripts/colors.py`, run with a venv
+  it creates in the temporary folder (`pip install pillow numpy`).
+- **Report check:** `skills/identify/scripts/check-report.py` (standard
+  library only) reads the report before it is published.
+- **Temporary files:** screenshots, images, the venv and server logs go into
+  a `mktemp -d` folder outside your project. The skill does not delete it.
+- **Output:** with the Claude artifacts connector, one new **private**
+  artifact (the report and its screenshots); without it, a folder
+  `./site-identity-<name>/` in the current directory. No commits, no other
+  writes to your project.
 
 ### `convert`
 
@@ -444,8 +483,10 @@ not edited; Statamic Kit works on flat-file blueprints and collections.
 
 The plugin uploads nothing of yours. Its network requests are `setup`
 downloading packages with Composer and npm, `caching` warming the site's own
-pages, and `convert` fetching the page you name (and downloading a font or
-Playwright package from npm when needed). Claude Code itself sends your conversation and the files Claude
+pages, `convert` and `identify` fetching the page you name (and downloading
+a font, Playwright or Python package when needed), and `identify`
+publishing its report about that page as a private artifact when the Claude
+artifacts connector is available. Claude Code itself sends your conversation and the files Claude
 reads to the model, as in any Claude Code session.
 
 ### Is it free? Is it official?

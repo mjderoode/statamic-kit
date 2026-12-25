@@ -2,6 +2,23 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.10.0 — 2026-12-26
+
+- New skill `identify`: give it one page URL (or local HTML file), social
+  profile or folder of images and get one HTML report with a readable page
+  and an embedded JSON (`<script type="application/json"
+  id="site-identity">`, schema 0.1). For a page: primary, secondary and
+  tertiary colours plus neutrals with contrast, hover / active / focus
+  states, fonts (paid ones with a free alternative), radii, shadows,
+  widths, header, footer and every block with its kind, fields and real
+  text. For imagery: a curated palette with provenance and caveats, from a
+  bundled `colors.py` (CIELAB clustering). Social profiles open in a visible
+  window you log in to yourself. The report is published as a private
+  Claude artifact, or written to `./site-identity-<name>/` without the
+  connector. Before publishing, a bundled `check-report.py` checks that the
+  page and its JSON agree and that no local paths are in it. Needs no
+  Statamic site.
+
 ## 0.9.2 — 2026-12-25
 
 - `setup`: new sites run Statamic Pro (`STATAMIC_PRO_ENABLED=true` in `.env`
