@@ -30,7 +30,7 @@
                     >
 
                     <button type="button" class="group absolute inset-0 flex items-center justify-center">
-                        <span class="sr-only">Play {{ title ?? 'video' }}</span>
+                        <span class="sr-only">{{ if title }}{{ trans key='Play :title' :title="title" }}{{ else }}{{ trans key='Play video' }}{{ /if }}</span>
                         <span class="flex items-center gap-3 bg-accent px-5 py-3.5 font-mono text-[13px] font-semibold text-deep transition group-hover:bg-white" aria-hidden="true">
                             <svg class="size-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                             play

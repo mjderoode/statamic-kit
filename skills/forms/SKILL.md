@@ -30,6 +30,8 @@ effect and point to the Control Panel instead.
 Core and already has a form, a new form follows the **Core stop** in
 **Project detection §7**: say so, offer enabling Pro or extending the
 existing form, and change no files until answered — even when pre-approved.
+A request that **replaces** the existing form (deletes it and creates the
+new one) is not a second form: no stop, delete the old form's two files.
 
 ### 2. Stop on real ambiguity
 
@@ -219,7 +221,10 @@ pro:enable` (or `'pro' => true` / `STATAMIC_PRO_ENABLED=true`), free in
 development, with a license for production. Then **ask how to proceed and
 change no files** until answered, even when the plan was pre-approved; for a
 form, offer extending the existing form as the alternative. Never enable Pro
-yourself. A Core site that already uses a Pro feature (two forms, several
+yourself. **Replacing** the only form is not a second form: when the
+request (or an approved plan) deletes the existing form and creates the new
+one, the site stays at one form, so there is no stop: delete the old form's
+config and blueprint and create the new one in the same run. A Core site that already uses a Pro feature (two forms, several
 sites): mention it in the plan and continue.
 
 <!-- source: skills/forms/references/forms.md -->

@@ -59,6 +59,11 @@ Present, before running anything:
   http://localhost:8025) or `--no-magebox` (`http://localhost:8000`, mail to
   the log), from step 1.
 - **PHP version**: 8.4 unless the user asked for another.
+- **Language**: the site's locale, written to `resources/sites.yaml` (it
+  sets `<html lang>` and the language of the template strings). Take it from
+  the user's request: a language they name, else the language they wrote
+  in (a Dutch request → `nl_NL`, an English one → `en_US`). Say which one
+  you chose so they can correct it.
 - **Super user**: ask for the email address and the password. Offer a
   generated password (for example from `openssl rand -base64 18`) as an
   option. **Never** propose `test`, `password`, `secret` or any other weak
@@ -83,7 +88,7 @@ With the approved values only:
 ```sh
 bash "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/new-statamic.sh" <name> \
   --email <address> --password <pw> \
-  [--dir <parent>] [--php <version>] [--no-magebox] [--bare]
+  [--dir <parent>] [--php <version>] [--locale <locale>] [--no-magebox] [--bare]
 ```
 
 - Wrap every value in single quotes (a `$`, backtick or `!` in a password
@@ -153,6 +158,9 @@ Tell the user:
 - How to work on it: `cd <dir>/<name>`, `npm run dev` for Vite; without
   MageBox, `"$PHP" artisan serve` to serve it.
 - That `CLAUDE.md` in the new project lists its conventions and traps.
+- For a locale other than English and Dutch: the template strings stay
+  English until a `lang/<lang>.json` with their translations is added
+  (`lang/nl.json` in a Dutch site shows which strings there are).
 - That the kit's `blueprints`, `forms` and `templates` skills take it from
   here (new blocks, collections, fields, forms and page templates), and
   `users` for roles and groups.

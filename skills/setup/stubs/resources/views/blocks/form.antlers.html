@@ -45,7 +45,7 @@
                 {{ if errors }}
                     <div class="border-l-4 border-red-600 bg-red-50 p-5" role="alert">
                         <p class="font-mono text-sm font-semibold text-red-800">
-                            Please check the form and try again.
+                            {{ trans key='Please check the form and try again.' }}
                         </p>
 
                         <ul class="mt-2 space-y-1 text-[15px] text-red-800">
@@ -58,7 +58,7 @@
 
                 {{# The spam trap. Hidden from people, inviting to bots. #}}
                 <div class="hidden" aria-hidden="true">
-                    <label for="field-{{ honeypot }}">Leave this field blank</label>
+                    <label for="field-{{ honeypot }}">{{ trans key='Leave this field blank' }}</label>
                     <input type="text" id="field-{{ honeypot }}" name="{{ honeypot }}" tabindex="-1" autocomplete="off">
                 </div>
 
@@ -69,7 +69,7 @@
                                 {{ display }}
                                 {{ if validate | contains('required') }}
                                     <span class="text-accent-ink" aria-hidden="true">*</span>
-                                    <span class="sr-only">(required)</span>
+                                    <span class="sr-only">{{ trans key='(required)' }}</span>
                                 {{ /if }}
                             </label>
                         {{ /if }}
@@ -99,7 +99,7 @@
                                     {{ instructions ?? display }}
                                     {{ if validate | contains('accepted') or validate | contains('required') }}
                                         <span class="text-accent-ink" aria-hidden="true">*</span>
-                                        <span class="sr-only">(required)</span>
+                                        <span class="sr-only">{{ trans key='(required)' }}</span>
                                     {{ /if }}
                                 </label>
                             </div>
@@ -122,7 +122,7 @@
                 {{ /fields }}
 
                 <button type="submit" class="btn cursor-pointer">
-                    Send message <span aria-hidden="true">&rarr;</span>
+                    {{ trans key='Send message' }} <span aria-hidden="true">&rarr;</span>
                 </button>
             {{ /form:create }}
             {{ /nocache }}

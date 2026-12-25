@@ -2,6 +2,25 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.9.1 — 2026-12-25
+
+- `setup`: the plan includes the site's language (from the request: a Dutch
+  request gets `nl_NL`), and the scaffolder takes `--locale`. It writes
+  `resources/sites.yaml` and `APP_LOCALE`, so `<html lang>` is right from
+  the start instead of `en`. Interface strings in the stub templates (form
+  errors, the submit button, "Skip to content", the 404 page, aria labels)
+  go through `{{ trans }}`; a Dutch site gets `lang/nl.json` with their
+  translations. The generated `CLAUDE.md` explains the convention.
+- `forms` and project detection: replacing the only form on Core (delete
+  it, create the new one) is no longer treated as a second form.
+- `convert`: a form on the source maps to the `form` set plus a Statamic
+  form built by the `forms` skill. On Core it replaces the setup's sample
+  `contact` form. Phase 3 runs the template review only after the content
+  is written, in the foreground. An SVG pulled out into a file keeps (or
+  gets) a `viewBox`, also after svgo. Screenshots are taken per viewport
+  while scrolling instead of one full-page image, which was either scaled
+  down too far to judge or cut up into wrong crops.
+
 ## 0.9.0 — 2026-12-25
 
 - New skill `convert`: rebuilds the homepage of an existing website (a URL or

@@ -39,7 +39,7 @@
                 {{ if cta_url }}
                     <div class="mt-10">
                         <a href="{{ cta_url }}" class="btn">
-                            {{ cta_label ?? 'Discover more' }} <span aria-hidden="true">&rarr;</span>
+                            {{ cta_label ?? ('Discover more' | trans) }} <span aria-hidden="true">&rarr;</span>
                         </a>
                     </div>
                 {{ /if }}
@@ -75,7 +75,7 @@
                                     href="{{ announcement:link_url }}"
                                     class="mt-6 inline-flex items-center gap-2 font-mono text-[13px] text-accent transition hover:gap-3"
                                 >
-                                    {{ announcement:link_label ?? 'Read more' }} <span aria-hidden="true">&rarr;</span>
+                                    {{ announcement:link_label ?? ('Read more' | trans) }} <span aria-hidden="true">&rarr;</span>
                                 </a>
                             {{ /if }}
                         </div>

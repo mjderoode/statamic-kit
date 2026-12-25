@@ -42,6 +42,7 @@ PASSWORD=""
 USE_MAGEBOX=1
 BARE=0
 SLUG=""
+LOCALE="en_US"
 
 # ---------------------------------------------------------------------------
 # Output helpers
@@ -83,6 +84,7 @@ ${BOLD}OPTIONS${RESET}
     --password <pw>     Super user password                (required)
     --dir <path>        Parent directory for the project   (default: current directory)
     --php <version>     PHP version to build against       (default: 8.4)
+    --locale <locale>   Site locale, e.g. nl_NL            (default: en_US)
     --no-magebox        Skip the MageBox environment; serve it yourself
     --bare              Statamic + CLAUDE.md only, no page-builder skeleton
     -h, --help          Show this help
@@ -90,6 +92,7 @@ ${BOLD}OPTIONS${RESET}
 ${BOLD}EXAMPLES${RESET}
     new-statamic.sh acme-site --email me@example.com --password hunter2
     new-statamic.sh acme-site --dir ~/Sites --email me@example.com --password hunter2
+    new-statamic.sh bakkerij-jansen --locale nl_NL --email me@example.com --password hunter2
     new-statamic.sh acme-site --email me@example.com --password hunter2 --bare --no-magebox
 EOF
 }
@@ -103,6 +106,7 @@ while [[ $# -gt 0 ]]; do
         -h|--help)    usage; exit 0 ;;
         --dir)        PARENT_DIR="${2:?--dir needs a path}"; shift 2 ;;
         --php)        PHP_VERSION="${2:?--php needs a version}"; shift 2 ;;
+        --locale)     LOCALE="${2:?--locale needs a locale, e.g. nl_NL}"; shift 2 ;;
         --email)      EMAIL="${2:?--email needs an address}"; shift 2 ;;
         --password)   PASSWORD="${2:?--password needs a value}"; shift 2 ;;
         --no-magebox) USE_MAGEBOX=0; shift ;;
@@ -119,6 +123,8 @@ done
 
 [[ -n "$EMAIL" ]] || die "--email is required"
 [[ -n "$PASSWORD" ]] || die "--password is required"
+[[ "$LOCALE" =~ ^[a-z]{2}(_[A-Z]{2})?$ ]] || die "locale must look like nl_NL or en: '$LOCALE'"
+LANG_CODE="${LOCALE%%_*}"
 
 PARENT_DIR="${PARENT_DIR/#\~/$HOME}"
 APP_DIR="$PARENT_DIR/$SLUG"
@@ -239,6 +245,7 @@ set_env() {
 
 set_env APP_NAME "\"$PROJECT_NAME\""
 set_env APP_URL "$SITE_URL"
+set_env APP_LOCALE "$LANG_CODE"
 if [[ $USE_MAGEBOX -eq 1 ]]; then
     # MageBox ships Mailpit on 1025, not the 2525 the generated .env carries.
     set_env MAIL_MAILER smtp
@@ -326,6 +333,22 @@ if [[ $BARE -eq 0 ]]; then
 else
     step "Skipping the skeleton (--bare)"
 fi
+
+# The site's locale. Without this file Statamic falls back to English and the
+# layout renders lang="en", whatever language the content is in. Statamic sets
+# the app locale to `lang` per request, so lang/<lang>.json translates the
+# {{ trans }} strings in the stub templates.
+cat > resources/sites.yaml <<YAML
+default:
+  name: '{{ config:app:name }}'
+  url: /
+  locale: $LOCALE
+  lang: $LANG_CODE
+YAML
+if [[ $BARE -eq 0 && -f "$STUBS/lang/$LANG_CODE.json" ]]; then
+    mkdir -p lang && cp "$STUBS/lang/$LANG_CODE.json" "lang/$LANG_CODE.json"
+fi
+note "Locale $LOCALE (resources/sites.yaml)"
 
 # ---------------------------------------------------------------------------
 # 7. CLAUDE.md

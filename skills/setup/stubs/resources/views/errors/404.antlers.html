@@ -1,4 +1,4 @@
-{{ title = 'Page not found' }}
+{{ title = ('Page not found' | trans) }}
 
 <section class="on-dark relative isolate flex min-h-[calc(100dvh-4rem)] items-center overflow-hidden">
     <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
@@ -15,13 +15,13 @@
                 <p class="text-white/50"><span class="text-accent" aria-hidden="true">$</span> curl -I {{ current_uri | sanitize }}</p>
                 <p class="mt-2 text-white">HTTP/1.1 <span class="text-accent">404</span> Not Found</p>
 
-                <h1 class="mt-8 font-sans text-section text-white">Page not found</h1>
+                <h1 class="mt-8 font-sans text-section text-white">{{ trans key='Page not found' }}</h1>
                 <p class="mt-4 font-sans text-[16px] leading-relaxed text-white/65">
-                    That page has moved or never existed.
+                    {{ trans key='That page has moved or never existed.' }}
                 </p>
 
                 <a href="/" class="btn mt-9">
-                    <span aria-hidden="true">&larr;</span> Back to the homepage
+                    <span aria-hidden="true">&larr;</span> {{ trans key='Back to the homepage' }}
                 </a>
             </div>
         </div>

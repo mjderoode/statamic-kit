@@ -237,6 +237,15 @@ Templates use Glide for responsive variants (`{{ glide:field width="960" format=
 Alt text belongs to the asset, not the block: `image_band` has no `alt` field of its own,
 and templates read the asset's `alt`. Fill it in under Assets in the CP.
 
+### Language
+
+`resources/sites.yaml` sets the site's `locale` and `lang`; the layout's
+`<html lang>` comes from it. Interface strings in the templates (labels,
+"Skip to content", form errors, the submit button) are written in English
+inside `{{ trans key='…' }}` (or `| trans`), and `lang/<lang>.json`
+translates them. A new interface string gets a `trans` key and a line in
+that file; copy an editor should change is a blueprint field instead.
+
 ## Conventions
 
 - Keep sections editable. If content is being hardcoded into a partial, it probably wants

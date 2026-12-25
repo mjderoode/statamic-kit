@@ -20,7 +20,7 @@
             {{ /if }}
         </a>
 
-        <nav aria-label="Main" class="hidden lg:block">
+        <nav aria-label="{{ trans key='Main' }}" class="hidden lg:block">
             <ul class="flex items-center gap-1">
                 {{ nav:main }}
                     <li class="group relative">
@@ -62,8 +62,8 @@
                 aria-expanded="false"
                 class="group -mr-2 inline-flex items-center gap-2 p-2 font-mono text-[13px] text-white/80 lg:hidden"
             >
-                <span class="group-aria-expanded:hidden">menu</span>
-                <span class="hidden group-aria-expanded:inline">close</span>
+                <span class="group-aria-expanded:hidden">{{ trans key='menu' }}</span>
+                <span class="hidden group-aria-expanded:inline">{{ trans key='close' }}</span>
                 <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
                     <path class="group-aria-expanded:hidden" stroke-linecap="square" d="M4 8h16M4 16h16" />
                     <path class="hidden group-aria-expanded:block" stroke-linecap="square" d="M6 6l12 12M18 6 6 18" />
@@ -73,7 +73,7 @@
     </div>
 
     <div id="site-nav" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 px-6 pt-4 pb-8 data-open:block sm:px-10 lg:hidden">
-        <nav aria-label="Main (mobile)">
+        <nav aria-label="{{ trans key='Main (mobile)' }}">
             <ul class="flex flex-col">
                 {{ nav:main }}
                     <li class="border-b border-white/10">

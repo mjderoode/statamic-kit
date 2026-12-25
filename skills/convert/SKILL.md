@@ -153,19 +153,31 @@ committed.
    ```bash
    cd <work> && playwright-cli open "<url>"
    cd <work> && playwright-cli resize 1440 900
-   cd <work> && playwright-cli screenshot --full-page --filename "<work>/source-1440.png"
+   cd <work> && playwright-cli eval "() => document.documentElement.scrollHeight"
+   cd <work> && for i in 0 1 2 3 4 5; do playwright-cli eval "() => scrollTo(0, $((i*850)))"; playwright-cli screenshot --filename "<work>/source-1440-$i.png"; done
    cd <work> && playwright-cli eval "() => [...document.querySelectorAll('main > *')].map(e => [e.tagName, e.className, getComputedStyle(e).backgroundColor, Math.round(e.getBoundingClientRect().height)])"
    cd <work> && playwright-cli resize 390 844
-   cd <work> && playwright-cli screenshot --full-page --filename "<work>/source-390.png"
+   cd <work> && for i in 0 1 2 3 4 5 6 7 8 9; do playwright-cli eval "() => scrollTo(0, $((i*800)))"; playwright-cli screenshot --filename "<work>/source-390-$i.png"; done
    cd <work> && playwright-cli close
    ```
+
+   **Screenshots per viewport, not per page.** Scroll and take one
+   viewport-sized screenshot per step (a step a little under the viewport
+   height, so the shots overlap), as many steps as `scrollHeight` needs:
+   adjust the loop to the height you measured. Do not take a `--full-page`
+   screenshot and cut it up (`sips --cropOffset` and similar give wrong
+   crops), and do not read a full-page image whole: a tall page is scaled
+   down until its text and gaps cannot be judged. A fixed header that shows
+   in every shot is expected. Use the same steps for the rebuild in phase 3,
+   so source and rebuild shots line up.
 
    Use `eval` with `getComputedStyle` / `getBoundingClientRect` for every
    measurement listed under **Fetching**, and look at the screenshots.
 2. **`npx playwright`** if `playwright-cli` is missing or fails:
    `cd <work> && npx -y playwright screenshot --full-page --viewport-size "1440,900" <url> "<work>/source-1440.png"`
    (and `390,844`); a local file may be passed as `file://<absolute path>`.
-   Measurements then come from the CSS.
+   This can only shoot the whole page: look at it for order and colours, do
+   not crop it, and take sizes and gaps from the CSS.
 3. **Neither works** (not installed, no browser, sandbox): say so, go on
    with the raw HTML and CSS, and write the caveat in `analysis.md` (no
    rendered colours, gaps or wrapping). Do not stop for this.
@@ -223,16 +235,24 @@ and write in the same turn, without stopping for a second approval.
    > theme tokens>; <per list: collection handle, route, entry blueprint
    > fields, taxonomy and terms>; <global fields>; <navigation `footer`>.
 
+   Forms are not part of this call (`blueprints` leaves them to `forms`).
+
    Then follow the `blueprints` instructions as loaded, including its
    verification and template review. Its ambiguity stops still apply, but
    the mapping answers the usual ones: the builder is `page_builder`, and a
    handle that exists is extended as the mapping says. Stop and ask only for
    an ambiguity the mapping does not settle.
-2. **Header and footer — the `templates` skill**, when the header or footer
+2. **Form — the `forms` skill**, when the mapping has one: Skill tool with
+   `statamic-kit:forms` and the same kind of pre-approved plan: the form
+   handle, title, fields with labels and validation, `store`, and — when
+   the mapping replaces the sample form — "replace the sample form
+   `contact`: delete its config and blueprint, the site keeps one form".
+   The `form` set's partial and fields go in the `blueprints` call.
+3. **Header and footer — the `templates` skill**, when the header or footer
    partials must change (the header button from `brand`, a footer
    navigation): Skill tool with `statamic-kit:templates` and the same kind
    of pre-approved plan from the **Header and footer** table.
-3. **Content — yourself**, following the format of the files already there
+4. **Content — yourself**, following the format of the files already there
    and **Building**:
    - `content/collections/pages/home.md`: replace the sample `page_builder`
      items with the converted blocks in source order (`id`, `type`,
@@ -243,8 +263,11 @@ and write in the same turn, without stopping for a second approval.
      `content/trees/navigation/*.yaml` (entries by `id`, URLs as `url:`);
    - placeholders for images; large inline SVGs as files in
      `public/assets/` (never inline in a partial or in content).
-4. **Review**: every new or changed partial goes through the
-   `statamic-kit:template-reviewer` agent. If the `blueprints` or
+5. **Review**, only once steps 1–4 are finished: every new or changed
+   partial goes through the `statamic-kit:template-reviewer` agent. Run it
+   in the foreground (never `run_in_background`) and do not write while it
+   runs: it reads the content and blueprints too, and a review of files
+   still being written reports problems that are already gone. If the `blueprints` or
    `templates` run did not dispatch it for a partial, dispatch it yourself
    (Agent tool, `subagent_type: "statamic-kit:template-reviewer"`, the
    partial paths and the blueprint path) and fix its must-fix findings in
@@ -252,9 +275,9 @@ and write in the same turn, without stopping for a second approval.
    with `statamic-kit:template-review` and the partial paths instead. If
    that cannot run either, write "review not run: <reason>" in the
    checkpoint report; never report an unrun review as done.
-5. **Check** that every touched YAML file parses (as in the `blueprints`
+6. **Check** that every touched YAML file parses (as in the `blueprints`
    skill) and that every set has its partial.
-6. **Compare** per **Comparing**. When `vendor/` and `node_modules/` exist,
+7. **Compare** per **Comparing**. When `vendor/` and `node_modules/` exist,
    run `npm run build`, then first check whether the site is already served: a
    site from `setup` usually runs on MageBox at `https://<name>.test`. Take
    the URL from `APP_URL` in `.env` (or the site's `CLAUDE.md`) and request it
@@ -282,9 +305,9 @@ and write in the same turn, without stopping for a second approval.
    "rebuild not rendered: <reason>". Fix what you can in the theme or the
    partials; write the rest under **Unresolved deviations** in
    `analysis.md`.
-7. Tick phase 3 in `progress.md`; commit:
+8. Tick phase 3 in `progress.md`; commit:
    `convert: phase 3 — build and compare`.
-8. **Checkpoint 3**, then stop. No tweaks before the user approves the
+9. **Checkpoint 3**, then stop. No tweaks before the user approves the
    rebuild.
 
 ## Phase 4 — tweaks
@@ -504,7 +527,10 @@ pro:enable` (or `'pro' => true` / `STATAMIC_PRO_ENABLED=true`), free in
 development, with a license for production. Then **ask how to proceed and
 change no files** until answered, even when the plan was pre-approved; for a
 form, offer extending the existing form as the alternative. Never enable Pro
-yourself. A Core site that already uses a Pro feature (two forms, several
+yourself. **Replacing** the only form is not a second form: when the
+request (or an approved plan) deletes the existing form and creates the new
+one, the site stays at one form, so there is no stop: delete the old form's
+config and blueprint and create the new one in the same run. A Core site that already uses a Pro feature (two forms, several
 sites): mention it in the plan and continue.
 
 <!-- source: skills/convert/references/conversion.md -->
@@ -521,9 +547,11 @@ in the document named in **Conversion documents**.
   (WordPress builders, Wix, Livewire, React) put little of what a visitor
   sees in the HTML. Use headless Playwright at **1440 px** (desktop) and
   **390 px** (mobile) wide.
-- Collect per width: a full-page screenshot, the top-level structure
-  (`header`, `main` and its direct children, `section`, `footer`), headings
-  in order with their level, and computed styles of the main elements
+- Collect per width: screenshots of the whole page, one per viewport
+  height while scrolling (never one full-page image cut into pieces), the
+  top-level structure (`header`, `main` and its direct children, `section`,
+  `footer`), headings in order with their level, and computed styles of the
+  main elements
   (background colour per section, text colour, font family, size, weight
   and line height of body text and each heading level, button colours,
   radii, shadows, the content container's max width, vertical gaps between
@@ -671,6 +699,13 @@ shows it (the text does not change).
   there is evidence.
 - The clean install's sample home content is replaced. Sample sets the page
   does not use stay available; they are not deleted.
+- A **form** on the source (newsletter, contact) → the kit's `form` set plus
+  a Statamic form named after it (`nieuwsbrief`), with the source's fields,
+  labels and button text. On **Core** (one form): when the only form is the
+  setup's sample `contact`, the mapping **replaces** it — delete `contact`
+  and create the source's form, so the site keeps one form — and
+  `mapping.md` says so. When the site already has a form of its own, that
+  is the Core stop: ask at checkpoint 2 (extend that form, or enable Pro).
 
 #### Building
 
@@ -685,7 +720,10 @@ shows it (the text does not change).
   a handful of `<path>`s: maps, illustrations, backgrounds) becomes its own
   file in `public/assets/` (in the `assets` container), referenced from an
   assets field or an `<img>`. Never paste it into a partial or into content.
-  Small icons may stay inline.
+  Small icons may stay inline. The file's root `<svg>` must have a
+  `viewBox`, or an `<img>` cannot scale it: when the source has only
+  `width` and `height`, add `viewBox="0 0 <width> <height>"`, and check it
+  is still there after any optimisation (svgo's `removeViewBox` drops it).
 - Functionality blocks render their static look only; no copied `<script>`.
 
 #### Comparing

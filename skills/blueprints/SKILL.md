@@ -252,7 +252,10 @@ pro:enable` (or `'pro' => true` / `STATAMIC_PRO_ENABLED=true`), free in
 development, with a license for production. Then **ask how to proceed and
 change no files** until answered, even when the plan was pre-approved; for a
 form, offer extending the existing form as the alternative. Never enable Pro
-yourself. A Core site that already uses a Pro feature (two forms, several
+yourself. **Replacing** the only form is not a second form: when the
+request (or an approved plan) deletes the existing form and creates the new
+one, the site stays at one form, so there is no stop: delete the old form's
+config and blueprint and create the new one in the same run. A Core site that already uses a Pro feature (two forms, several
 sites): mention it in the plan and continue.
 
 <!-- source: skills/blueprints/references/blueprint-yaml.md -->
