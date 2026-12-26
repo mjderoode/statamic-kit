@@ -2,6 +2,15 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.10.1 — 2026-12-26
+
+- `identify`: block crops hide fixed and sticky elements (a fixed header
+  no longer lands on top of a crop); interactive states start from a
+  reload with every rest value read first and focus last, so an earlier
+  hover or focus no longer leaks into the rest colours; text colours are
+  read from the element that holds the text (a `<span>` inside a link),
+  not the outer link.
+
 ## 0.10.0 — 2026-12-26
 
 - New skill `identify`: give it one page URL (or local HTML file), social

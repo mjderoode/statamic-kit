@@ -160,7 +160,9 @@ Statamic.
   `getBoundingClientRect`; do not guess from class names. Typography,
   shape, container width, gaps and states are measured at **1440 px**;
   resize back to 1440 after the mobile screenshots before measuring.
-- **Interactive states.** For each distinct button style (primary,
+- **Interactive states.** Start clean: `playwright-cli reload` (hide the
+  cookie dialog again if you hid it), then read **every rest value first**,
+  before any hover, press or focus. For each distinct button style (primary,
   secondary, header button) and the first body text link: read
   `getComputedStyle` at rest, then `playwright-cli hover <ref>` and read
   again, then `playwright-cli mousedown` (with the pointer on the element)
@@ -170,7 +172,16 @@ Statamic.
   (`eval "() => location.href"`), `go-back` and take a fresh `snapshot`.
   Then focus it
   (`playwright-cli press Tab` until it has focus, or `eval` `el.focus()`)
-  and read the outline / ring. Get `<ref>` from `playwright-cli snapshot`.
+  and read the outline / ring; focus goes **last**, after all hovers and
+  presses (a focused element keeps its focus style and can look pressed).
+  If a rest value looks like a hover or focus colour, reload and read it
+  again. Get `<ref>` from `playwright-cli snapshot`.
+- **Read colour where the text is.** A link or button often puts its text
+  in a child (`<span>`, an icon wrapper): read `color` and
+  `text-decoration` from the deepest element that holds the text, and the
+  background from the element that paints it. A text colour of the outer
+  `<a>` that differs from what the screenshot shows means you read the
+  wrong element.
   Record each in `states`, evidence `measured`. **Measure states last**,
   after every screenshot is taken (or `playwright-cli reload` before taking
   more): a hover, pressed state or focus ring left behind ends up in the
@@ -178,7 +189,10 @@ Statamic.
 - **Block crops**: take one element screenshot per block at 1440 px
   (`playwright-cli screenshot <ref> --filename "<work>/block-<index>.png"`,
   `<ref>` of the block's outer element from `snapshot`) and use that as the
-  block's `screenshot`. Never use a scrolled viewport shot as a block crop:
+  block's `screenshot`. First hide every `position: fixed` or `sticky`
+  element (header, cookie bar, chat button) with `visibility: hidden`
+  through `eval`, or it lands on top of the crop; show them again after
+  the crops. Never use a scrolled viewport shot as a block crop:
   it does not line up with the block.
 - Read the raw HTML and CSS as well, for what rendering hides: font sources
   (`fonts.googleapis.com`, `use.typekit.net`, `@font-face` URLs), link
