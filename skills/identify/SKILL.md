@@ -221,7 +221,24 @@ Statamic.
 Combine these signals; none decides alone:
 
 1. **Page structure**: `<section>` elements and the top-level containers in
-   `<main>` (or in `<body>` when there is no `<main>`).
+   `<main>` (or in `<body>` when there is no `<main>`). **Descend through
+   single-child wrappers first**: as long as a container has only one
+   visible child (taller than about 40 px, not `position: fixed`, so a
+   cookie dialog or fixed header does not count), go one level down; look for
+   blocks only at the first level with several visible children, and
+   descend the same way inside any child that still holds several `h2`s.
+   Many sites wrap the whole page in `#app`, `.page` or a framework root;
+   measuring "the children of `<body>`" there finds one giant block. In
+   Playwright:
+
+   ```js
+   () => { const kids = e => [...e.children].filter(c => c.getBoundingClientRect().height > 40
+       && getComputedStyle(c).position !== 'fixed');
+     let n = document.querySelector('main') || document.body;
+     while (kids(n).length === 1) n = kids(n)[0];
+     return kids(n).map(e => [e.tagName, e.className, getComputedStyle(e).backgroundColor,
+       Math.round(e.getBoundingClientRect().height), e.querySelectorAll('h2').length]) }
+   ```
 2. **Content structure**: a new `<h2>` almost always starts a block.
 3. **What you see**: a change of background colour, or a large vertical gap,
    measured in the rendered layout (or read from the CSS in html-only mode).

@@ -2,6 +2,14 @@
 
 Releases ship when `version` in `.claude-plugin/plugin.json` changes.
 
+## 0.10.2 — 2026-12-26
+
+- `identify`: pages wrapped in single-child containers (`#app`, `.page`, a
+  framework root) are cut into blocks correctly: the skill descends through
+  wrappers with one visible child (fixed elements such as a cookie dialog
+  do not count) and inside any child that still holds several `h2`s, with
+  a ready-made Playwright snippet.
+
 ## 0.10.1 — 2026-12-26
 
 - `identify`: block crops hide fixed and sticky elements (a fixed header
